@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calm Message</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #0f2027, #203a43, #000);
+        color: #fff;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 30vh;
+        animation: fadeIn 2s ease;
+    }
+
+    .main-text {
+        font-size: 26px;
+        font-weight: bold;
+        color: #ffdd55;
+        line-height: 1.7;
+        text-shadow: 0 0 10px rgba(255,221,85,0.6);
+    }
+
+    .calm {
+        margin-top: 25px;
+        font-size: 22px;
+        color: #7CFFB2;
+        letter-spacing: 1px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Fireworks Canvas */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 40px;
+        height: 55px;
+        border-radius: 50%;
+        animation: floatUp linear infinite;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        width: 2px;
+        height: 15px;
+        background: #fff;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); }
+        to { transform: translateY(-130vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="main-text">
+        Rey mental 😄<br>
+        nenu Microsoft offer accept chesdamanukuntunna<br>
+        kopam techukoku ni idea cheppu ...
+    </div>
+
+    <div class="calm">
+        stay calm .. 😌
+    </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+function rand(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function createFirework() {
+    const x = rand(100, canvas.width - 100);
+    const y = rand(50, canvas.height / 2);
+    const colors = ["#ff3b3b", "#ffd93b", "#3bffbd", "#3bc7ff", "#ff3bff"];
+
+    for (let i = 0; i < 60; i++) {
+        particles.push({
+            x, y,
+            vx: rand(-4, 4),
+            vy: rand(-4, 4),
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+setInterval(createFirework, 1000);
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.015;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) particles.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* BALLOONS */
+setInterval(() => {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * innerWidth + "px";
+    b.style.background = `hsl(${Math.random()*360},80%,60%)`;
+    b.style.animationDuration = (6 + Math.random()*4) + "s";
+    document.body.appendChild(b);
+
+    setTimeout(() => b.remove(), 9000);
+}, 700);
+</script>
+
+</body>
+</html>
